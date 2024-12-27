@@ -1,14 +1,14 @@
 # 基于springboot的学生信息管理系统
 
-#### 介绍
+#### 一、介绍
 基于springboot的学生信息管理系统，前端采用html+bootstrap，后端采用springboot+mybatis，系统采用MVC三层架构，角色:管理员、学生、教师，系统功能齐全，代码简洁易懂，适合小白学编程...
 
-#### 软件架构
+#### 二、软件架构
 后端架构：springboot | mybatis    
 前端架构：html | bootstrap | jquery | css | ajax  
 系统环境：jdk1.8+ | mysql | maven | idea  
 
-#### 功能介绍
+#### 三、功能介绍
 
 ##### 【代码结构与数据库截图】
 ![输入图片说明](image/00.%20代码.jpg)  
@@ -54,7 +54,7 @@
   19. 资料截图  
 ![输入图片说明](image/19.%20资料截图.jpg)
 
-#### 使用说明
+#### 四、使用说明
 1. 创建数据库，执行数据库脚本  
 2. 修改jdbc数据库连接参数  
 3. 下载安装maven依赖jar  
