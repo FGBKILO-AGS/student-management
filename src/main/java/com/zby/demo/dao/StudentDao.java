@@ -2,6 +2,7 @@ package com.zby.demo.dao;
 
 import com.zby.demo.entity.Course;
 import com.zby.demo.entity.Student;
+import com.zby.demo.entity.StudentCourseInfo;
 import com.zby.demo.entity.StudentSelectCourses;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Param;
@@ -41,6 +42,9 @@ public interface StudentDao {
 
     //按学生ID查询其选的课
     List<Course> querySelectCourseByStudentID(@Param("StudentID") String StudentID);
+
+    //查询学生所选课程（包含学生信息和课程名称）
+    List<StudentCourseInfo> queryStudentCourseInfosByID(@Param("StudentID") String StudentID);
 
     //查询所有学生
     List<Student> queryAllStudent();

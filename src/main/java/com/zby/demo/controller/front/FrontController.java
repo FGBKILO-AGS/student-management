@@ -6,7 +6,6 @@ import com.zby.demo.dao.StudentDao;
 import com.zby.demo.entity.Course;
 import com.zby.demo.entity.Notice;
 import com.zby.demo.entity.Student;
-import org.apache.ibatis.annotations.Param;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -14,9 +13,9 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 
-import javax.servlet.http.HttpSession;
-import javax.sound.midi.Soundbank;
+import jakarta.servlet.http.HttpSession;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
@@ -35,34 +34,7 @@ public class FrontController {
     @Autowired
     CourseDao courseDao;
 
-    /*
-     * @Param: [model]
-     * @Return: java.lang.String
-     * @Author: ChrisPhantom
-     * @Date: 2020/12/18 18:21
-     * @Description: 转发到前台主页
-     */
-    @RequestMapping({"/front", "/front/index.html"})
-    public String toFrontIndex(Model model) {
-        List<Notice> notices = noticeDao.queryAllNotice();
-        model.addAttribute("notices", notices);
-        return "front/index";
-    }
 
-    @RequestMapping({"/front/selectcourse"})
-    public String toSelectCourse(HttpSession session, Model model) {
-        long time = new Date().getTime();
-        List<Course> list = newList(courseDao.queryAllCourse());
-        model.addAttribute("courses", list);
-        List<Course> selectCourses = newList(studentDao.querySelectCourseByStudentID((String) session.getAttribute("LoginUser")));
-        model.addAttribute("selectCourses", selectCourses);
-        String msg = (String) session.getAttribute("msg");
-        if (msg != null) {
-            model.addAttribute("msg", msg);
-            session.removeAttribute("msg");
-        }
-        return "front/selectcourse";
-    }
 
     @GetMapping("/front/selectcourse/{courseId}")
     public String selectCourse(@PathVariable("courseId") String courseId, HttpSession session) {
@@ -123,8 +95,12 @@ public class FrontController {
     }
 
     @PostMapping("/front/info/{studentId}")
-    public String updatePassword(@PathVariable("studentId") String studentId, @Param("current_password") String current_password, @Param("password") String password) {
-        studentDao.updateStudentPassword(studentId, password);
+    public String updatePassword(@PathVariable("studentId") String studentId, @RequestParam("current_password") String currentPassword, @RequestParam("password") String newPassword) {
+        Student student = studentDao.queryStudentByUsername(studentId);
+        if (student == null || !student.getPassword().equals(currentPassword)) {
+            return "redirect:/front/student/info";
+        }
+        studentDao.updateStudentPassword(studentId, newPassword);
         return "redirect:/logout";
     }
 }

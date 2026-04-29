@@ -7,6 +7,6 @@ public class Class {
 
   private String classId;
   private String className;
-  private long amount;
+  private long classStudentNum;
 
 }

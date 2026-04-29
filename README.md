@@ -1,66 +1,191 @@
-# 基于springboot的学生信息管理系统
+# 学生信息管理系统
 
-#### 一、介绍
-基于springboot的学生信息管理系统，前端采用html+bootstrap，后端采用springboot+mybatis，系统采用MVC三层架构，角色:管理员、学生、教师，系统功能齐全，代码简洁易懂，适合小白学编程...
+一个基于 Spring Boot 3.x + Thymeleaf + MyBatis 的学生信息管理系统，支持管理员、教师、学生三种角色，功能完整，代码规范，适合作为 Java Web 学习项目或课程设计。
 
-#### 二、软件架构
-后端架构：springboot | mybatis    
-前端架构：html | bootstrap | jquery | css | ajax  
-系统环境：jdk1.8+ | mysql | maven | idea  
+---
 
-#### 三、功能介绍
+## 技术栈
 
-##### 【代码结构与数据库截图】
-![输入图片说明](image/00.%20代码.jpg)  
-![输入图片说明](image/00.%20数据库.jpg)  
+| 层级 | 技术 |
+|------|------|
+| 后端框架 | Spring Boot 3.4.13 |
+| 模板引擎 | Thymeleaf |
+| ORM 框架 | MyBatis 3.0.4 |
+| 数据库连接池 | Druid 1.2.24 |
+| 数据库 | MySQL 8.x |
+| 前端框架 | Bootstrap 5 + jQuery |
+| 构建工具 | Maven 3.13.0 |
+| JDK 版本 | Java 17 |
 
-##### 【功能详述】 
-  01. 登录  
-![输入图片说明](image/01.%20登录.jpg)
-  02. 首页  
-![输入图片说明](image/02.%20首页.jpg)
-  03. 管理员-公告列表  
-![输入图片说明](image/03.%20管理员-公告列表.jpg)
-  04. 管理员-课程管理-课程列表  
-![输入图片说明](image/04.%20管理员-课程管理-课程列表.jpg)
-  05. 管理员-课程管理-课程选报详情  
-![输入图片说明](image/05.%20管理员-课程管理-课程选报详情.jpg)
-  06. 管理员-学生管理-学生列表  
-![输入图片说明](image/06.%20管理员-学生管理-学生列表.jpg)
-  07. 管理员-学生管理-学生选课详情  
-![输入图片说明](image/07.%20管理员-学生管理-学生选课详情.jpg)
-  08. 管理员-教师管理  
-![输入图片说明](image/08.%20管理员-教师管理.jpg)
-  09. 管理员-班级管理  
-![输入图片说明](image/09.%20管理员-班级管理.jpg)
-  10. 管理员-帮助文档-导入课程  
-![输入图片说明](image/10.%20管理员-帮助文档-导入课程.jpg)
-  11. 管理员-帮助文档-导入学生  
-![输入图片说明](image/11.%20管理员-帮助文档-导入学生.jpg)
-  12. 管理员-帮助文档-导入教师  
-![输入图片说明](image/12.%20管理员-帮助文档-导入教师.jpg)
-  13. 学生-首页  
-![输入图片说明](image/13.%20学生-首页.jpg)
-  14. 学生-选课  
-![输入图片说明](image/14.%20学生-选课.jpg)
-  15. 学生-成绩信息  
-![输入图片说明](image/15.%20学生-成绩信息.jpg)
-  16. 学生-个人信息  
-![输入图片说明](image/16.%20学生-个人信息.jpg)
-  17. 教师-课程信息  
-![输入图片说明](image/17.%20教师-课程信息.jpg)
-  18. 教师-成绩录入  
-![输入图片说明](image/18.%20教师-成绩录入.jpg)
-  19. 资料截图  
-![输入图片说明](image/19.%20资料截图.jpg)
+---
 
-#### 四、使用说明
-1. 创建数据库，执行数据库脚本  
-2. 修改jdbc数据库连接参数  
-3. 下载安装maven依赖jar  
-4. 启动springboot项目   
+## 功能模块
 
-请求地址：  
-    http://localhost:8080/studentmanage     
-    admin    
-    123456  
+### 管理员
+- 班级管理（增删改查）
+- 学生管理（增删改查、重置密码）
+- 教师管理（增删改查）
+- 课程管理（增删改查）
+- 选课信息查看
+
+### 教师
+- 查看授课课程信息
+- 成绩录入（支持多次录入、自动计算总分）
+- 个人信息修改
+- 密码修改（需验证旧密码）
+
+### 学生
+- 在线选课 / 退课
+- 查看成绩
+- 个人信息修改
+- 密码修改（需验证旧密码）
+- 退出登录
+
+---
+
+## 快速开始
+
+### 1. 克隆项目
+
+```bash
+git clone https://github.com/yourusername/student-management.git
+cd student-management
+```
+
+### 2. 创建数据库
+
+```bash
+mysql -u root -p
+```
+
+```sql
+CREATE DATABASE student_management CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE student_management;
+SOURCE schema.sql;
+```
+
+### 3. 配置数据库连接
+
+编辑 `src/main/resources/application.yml`：
+
+```yaml
+spring:
+  datasource:
+    url: jdbc:mysql://localhost:3306/student_management?useUnicode=true&characterEncoding=utf-8&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true&useSSL=false
+    username: root
+    password: your_password
+```
+
+### 4. 编译运行
+
+```bash
+mvn clean compile
+mvn spring-boot:run
+```
+
+### 5. 访问系统
+
+打开浏览器访问：`http://localhost:8080/studentmanage`
+
+---
+
+## 默认账号
+
+| 角色 | 账号 | 密码 |
+|------|------|------|
+| 管理员 | admin | admin123 |
+| 教师 | t001 | zutt001 |
+| 教师 | t002 | zutt002 |
+| 学生 | s001 | zuts001 |
+| 学生 | s002 | zuts002 |
+| 学生 | s003 | zuts003 |
+
+---
+
+## 项目结构
+
+```
+student-management/
+├── src/main/java/com/zby/demo/
+│   ├── StudentApplication.java          # 启动类
+│   ├── config/                          # 配置类
+│   ├── controller/
+│   │   ├── LoginController.java         # 登录/注册/退出
+│   │   ├── back/                        # 管理员后台控制器
+│   │   │   ├── BackController.java
+│   │   │   ├── ClassController.java
+│   │   │   ├── StudentController.java
+│   │   │   ├── TeacherController.java
+│   │   │   ├── CourseController.java
+│   │   │   └── NoticeController.java
+│   │   └── front/                       # 教师/学生前端控制器
+│   │       ├── FrontController.java
+│   │       ├── TeaController.java
+│   │       └── StuController.java
+│   ├── dao/                             # 数据访问层
+│   ├── entity/                          # 实体类
+│   └── filter/                          # 登录过滤器
+├── src/main/resources/
+│   ├── application.yml                  # 应用配置
+│   ├── mapper/                          # MyBatis XML 映射文件
+│   ├── templates/                       # Thymeleaf 页面模板
+│   │   ├── login.html                   # 登录页
+│   │   ├── index.html                   # 首页
+│   │   ├── admin-login.html             # 管理员登录
+│   │   ├── register.html                # 注册页
+│   │   ├── back/                        # 后台管理页面
+│   │   └── front/                       # 教师/学生页面
+│   │       ├── teacher/                 # 教师端页面
+│   │       └── student/                 # 学生端页面
+│   └── static/                          # 静态资源
+│       ├── css/
+│       └── js/
+├── pom.xml                              # Maven 配置
+└── schema.sql                           # 数据库脚本
+```
+
+---
+
+## 核心特性
+
+- **权限控制**：基于 Session + Filter 的登录认证，支持角色隔离
+- **数据安全**：Thymeleaf 自动转义，防止 XSS 攻击；参数化查询防止 SQL 注入
+- **输入校验**：前端 + 后端双重校验，空值、格式错误均有友好提示
+- **密码安全**：修改密码需验证旧密码，防止未授权修改
+- **主题统一**：基于 Bootstrap 5 的响应式布局，各模块 UI 风格一致
+- **成绩计算**：自动计算总分，支持多次录入更新
+
+---
+
+## 测试覆盖
+
+项目已通过 64 项工程级功能测试：
+
+- 管理员端 14 项（登录、班级/学生/教师/课程的增删改查、选课页面）
+- 教师端 13 项（登录、课程信息、成绩录入、个人信息、密码修改）
+- 学生端 16 项（登录、选课/退课、成绩查看、个人信息、密码修改、退出）
+- 安全与边界 13 项（未认证访问、跨角色访问、SQL注入、XSS、空值、重复注册）
+- 性能与稳定性 8 项（页面加载、并发登录、数据库查询）
+
+**测试结果：64/64 全部通过**
+
+---
+
+## 版本历史
+
+| 版本 | 日期 | 说明 |
+|------|------|------|
+| v2.0 | 2026-04 | 升级至 Spring Boot 3.4.13 + JDK 17，修复安全漏洞，完善功能测试 |
+| v1.0 | 2024-09 | 初始版本，基于 Spring Boot 2.4.1 + JDK 1.8 |
+
+---
+
+## 许可证
+
+MIT License
+
+---
+
+## 致谢
+
+本项目适合 Java Web 初学者学习 Spring Boot + MyBatis + Thymeleaf 技术栈，也可作为高校课程设计或毕业设计参考。

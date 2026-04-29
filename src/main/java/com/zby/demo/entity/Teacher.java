@@ -13,5 +13,6 @@ public class Teacher {
   private String telephone;
   private String email;
   private String address;
+  private String teacherTitle;
 
 }

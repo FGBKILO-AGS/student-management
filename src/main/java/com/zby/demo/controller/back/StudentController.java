@@ -6,7 +6,6 @@ import com.zby.demo.dao.StudentDao;
 import com.zby.demo.entity.Class;
 import com.zby.demo.entity.Student;
 import com.zby.demo.entity.StudentSelectCourses;
-import org.apache.ibatis.annotations.Param;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -14,6 +13,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 
 import java.util.List;
 
@@ -56,7 +56,9 @@ public class StudentController {
      */
     @PostMapping("/back/student/add")
     public String addStudent(Student student) {
-        student.setPassword("zut" + student.getStudentId().substring(student.getStudentId().length() - 6));
+        int len = Math.min(6, student.getStudentId().length());
+        String suffix = student.getStudentId().substring(student.getStudentId().length() - len);
+        student.setPassword("zut" + suffix);
         studentDao.addStudent(student);
         classDao.addStudentToClass(student.getStudentClassId());
         return "redirect:/back/student/list";
@@ -71,7 +73,11 @@ public class StudentController {
      */
     @GetMapping("/back/student/delete/{studentId}")
     public String deleteStudent(@PathVariable("studentId") String studentId) {
-        String studentClassId = studentDao.queryStudentByUsername(studentId).getStudentClassId();
+        Student student = studentDao.queryStudentByUsername(studentId);
+        if (student == null) {
+            return "redirect:/back/student/list";
+        }
+        String studentClassId = student.getStudentClassId();
         courseDao.deleteSelectCourseById(studentId);
         studentDao.deleteStudent(studentId);
         classDao.deleteStudentFromClass(studentClassId);
@@ -86,10 +92,14 @@ public class StudentController {
      * @Description: 批量删除学生。注意点同上
      */
     @PostMapping("/back/student/delete")
-    public String deleteStudents(@Param("deleteall") String deleteall) {
+    public String deleteStudents(@RequestParam("deleteall") String deleteall) {
         String[] deleteStudents = deleteall.split(",");
         for (String studentId : deleteStudents) {
-            String studentClassId = studentDao.queryStudentByUsername(studentId).getStudentClassId();
+            Student student = studentDao.queryStudentByUsername(studentId);
+            if (student == null) {
+                continue;
+            }
+            String studentClassId = student.getStudentClassId();
             courseDao.deleteSelectCourseById(studentId);
             studentDao.deleteStudent(studentId);
             classDao.deleteStudentFromClass(studentClassId);
@@ -119,7 +129,9 @@ public class StudentController {
      */
     @GetMapping("/back/student/{studentId}")
     public String resetStudentPassword(@PathVariable("studentId") String studentId) {
-        String password = "zut" + studentId.substring(studentId.length() - 6);
+        int len = Math.min(6, studentId.length());
+        String suffix = studentId.substring(studentId.length() - len);
+        String password = "zut" + suffix;
         studentDao.updateStudentPassword(studentId, password);
         return "redirect:/back/student/list";
     }

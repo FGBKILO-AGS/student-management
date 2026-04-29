@@ -8,5 +8,5 @@ import java.util.List;
 @Data
 public class SelectCourseStudents {
     private Course course;
-    private List<Student> selectCourseStudents;
+    private List<CourseStudentInfo> selectCourseStudents;
 }

@@ -1,7 +1,7 @@
 spring:
   #数据源配置
   datasource:
-    url: jdbc:mysql://localhost:3306/student_management?useUnicode=true&characterEncoding=UTF-8&useSSL=false&serverTimezone=UTC
+    url: jdbc:mysql://localhost:3306/student_management?useUnicode=true&characterEncoding=UTF-8&useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
     #    url: jdbc:mysql://123.56.136.58:3306/studentmanagement?useUnicode=true&characterEncoding=UTF-8&useSSL=false&serverTimezone=UTC
     username: "root"
     password: "123456"
@@ -19,6 +19,8 @@ spring:
 mybatis:
   typeAliasesPackage: com.zby.demo.entity
   mapperLocations: classpath:mapper/*.xml
+  configuration:
+    map-underscore-to-camel-case: true
 #  configuration:
 #    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
 server:
@@ -35,4 +37,4 @@ server:
 administrator:
   username: admin
   password: admin123
-pathList: /index.html,/login
+pathList: /index.html,/login,/admin/login,/register

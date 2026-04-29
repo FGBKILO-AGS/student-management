@@ -7,7 +7,6 @@ import com.zby.demo.entity.Class;
 import com.zby.demo.entity.Course;
 import com.zby.demo.entity.SelectCourseStudents;
 import com.zby.demo.entity.Student;
-import org.apache.ibatis.annotations.Param;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -15,6 +14,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 
 import java.util.ArrayList;
 import java.util.Date;
@@ -59,7 +59,7 @@ public class CourseController {
     @PostMapping("/back/course/add")
     public String addCourse(Course course) {
         courseDao.addCourse(course);
-        if (course.getCourseType().equals("7")) {
+        if (course.getCourseType() != null && course.getCourseType().equals("7")) {
             List<Student> students = studentDao.queryAllStudent();
             for (Student student : students) {
                 studentDao.setSelectCourse(student.getStudentId(), course.getCourseId());
@@ -90,7 +90,7 @@ public class CourseController {
      * @Description: 批量删除课程。注意点同上
      */
     @PostMapping("/back/course/delete")
-    public String deleteCourses(@Param("deleteall") String deleteall) {
+    public String deleteCourses(@RequestParam("deleteall") String deleteall) {
         String[] deletecourses = deleteall.split(",");
         for (String courseId : deletecourses) {
             courseDao.deleteSelectCourse(courseId);

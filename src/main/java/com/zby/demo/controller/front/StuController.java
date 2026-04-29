@@ -6,7 +6,6 @@ import com.zby.demo.dao.NoticeDao;
 import com.zby.demo.dao.StudentDao;
 import com.zby.demo.entity.*;
 import com.zby.demo.entity.Class;
-import org.apache.ibatis.annotations.Param;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -14,8 +13,9 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 
-import javax.servlet.http.HttpSession;
+import jakarta.servlet.http.HttpSession;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
@@ -187,8 +187,12 @@ public class StuController {
      * @Description: 修改密码
      */
     @PostMapping("/front/student/info/{studentId}")
-    public String updatePassword(@PathVariable("studentId") String studentId, @Param("password") String password) {
-        studentDao.updateStudentPassword(studentId, password);
+    public String updatePassword(@PathVariable("studentId") String studentId, @RequestParam("current_password") String currentPassword, @RequestParam("password") String newPassword) {
+        Student student = studentDao.queryStudentByUsername(studentId);
+        if (student == null || !student.getPassword().equals(currentPassword)) {
+            return "redirect:/front/student/info";
+        }
+        studentDao.updateStudentPassword(studentId, newPassword);
         return "redirect:/logout";
     }
 }

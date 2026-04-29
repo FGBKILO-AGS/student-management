@@ -81,16 +81,26 @@
         <association property="course" column="SelectCourseID"
                      select="com.zby.demo.dao.CourseDao.queryCourseByID">
         </association>
-        <collection property="selectCourseStudents" column="SelectCourseID" ofType="Student"
-                    select="com.zby.demo.dao.CourseDao.queryCourseStudentsByID">
+        <collection property="selectCourseStudents" column="SelectCourseID" ofType="CourseStudentInfo"
+                    select="com.zby.demo.dao.CourseDao.queryCourseStudentInfosByID">
         </collection>
     </resultMap>
 
     <select id="selectCourseStudents" resultMap="SelectCourse">
-        SELECT *
-        FROM selectcourse,
-             student,
-             course
-        GROUP BY SelectCourseID
+        SELECT DISTINCT sc.SelectCourseID
+        FROM selectcourse sc
+    </select>
+
+    <select id="queryCourseStudentInfosByID" resultType="CourseStudentInfo">
+        SELECT s.StudentId AS studentId,
+               s.StudentName AS studentName,
+               s.StudentClassId AS studentClassId,
+               sc.score1,
+               sc.score2,
+               (sc.score1 * 0.3 + sc.score2 * 0.7) AS sumScore
+        FROM selectcourse sc
+        INNER JOIN student s ON sc.SelectCourseStudentID = s.StudentID
+        WHERE sc.SelectCourseID = #{CourseID}
+        ORDER BY s.StudentID
     </select>
 </mapper>

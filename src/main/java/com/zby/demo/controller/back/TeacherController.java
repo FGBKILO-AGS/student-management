@@ -4,7 +4,6 @@ import com.zby.demo.dao.CourseDao;
 import com.zby.demo.dao.TeacherDao;
 import com.zby.demo.entity.Course;
 import com.zby.demo.entity.Teacher;
-import org.apache.ibatis.annotations.Param;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -12,6 +11,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -36,7 +36,7 @@ public class TeacherController {
      * @Description: 转发到教师列表页面
      */
     @RequestMapping("/back/teacher/list")
-    public String toStudentList(Model model) {
+    public String toTeacherList(Model model) {
         List<Teacher> teachers = teacherDao.queryAllTeacher();
         model.addAttribute("teachers", teachers);
         List<Course> teachcourses = new ArrayList<>();
@@ -57,13 +57,20 @@ public class TeacherController {
      * @Description: 添加教师
      */
     @PostMapping("/back/teacher/add")
-    public String addStudent(Teacher teacher, @Param("teachcourseId") String teachcourseId) {
-        teacher.setPassword("zut" + teacher.getTeacherId().substring(teacher.getTeacherId().length() - 6));
+    public String addTeacher(Teacher teacher, @RequestParam(value = "teachcourseId", required = false) String teachcourseId) {
+        int len = Math.min(6, teacher.getTeacherId().length());
+        String suffix = teacher.getTeacherId().substring(teacher.getTeacherId().length() - len);
+        teacher.setPassword("zut" + suffix);
         if (teacher.getSex() == null) {
             teacher.setSex("其他");
         }
+        if (teacher.getTeacherTitle() == null) {
+            teacher.setTeacherTitle("讲师");
+        }
         teacherDao.addTeacher(teacher);
-        teacherDao.addTeachCourse(teacher.getTeacherId(), teachcourseId);
+        if (teachcourseId != null && !teachcourseId.isEmpty()) {
+            teacherDao.addTeachCourse(teacher.getTeacherId(), teachcourseId);
+        }
         return "redirect:/back/teacher/list";
     }
 
@@ -75,7 +82,7 @@ public class TeacherController {
      * @Description: 删除指定教师。注意点：需要先删除对应的授课表的内容
      */
     @GetMapping("/back/teacher/delete/{teacherId}")
-    public String deleteStudent(@PathVariable("teacherId") String teacherId) {
+    public String deleteTeacher(@PathVariable("teacherId") String teacherId) {
         teacherDao.deleteTeachCourseByID(teacherId);
         teacherDao.deleteTeacher(teacherId);
         return "redirect:/back/teacher/list";
@@ -89,7 +96,7 @@ public class TeacherController {
      * @Description: 批量删除教师。注意点同上
      */
     @PostMapping("/back/teacher/delete")
-    public String deleteTeachers(@Param("deleteall") String deleteall) {
+    public String deleteTeachers(@RequestParam("deleteall") String deleteall) {
         String[] deleteTeacherIds = deleteall.split(",");
         for (String teacherId : deleteTeacherIds) {
             teacherDao.deleteTeachCourseByID(teacherId);
@@ -106,7 +113,7 @@ public class TeacherController {
      * @Description: 修改教师信息
      */
     @PostMapping("/back/teacher/info")
-    public String updateStudent(Teacher teacher, @Param("teachcourseId") String teachcourseId) {
+    public String updateTeacher(Teacher teacher, @RequestParam("teachcourseId") String teachcourseId) {
         teacherDao.updateTeacherInfo(teacher);
         teacherDao.updateTeacherTeachCourse(teacher.getTeacherId(), teachcourseId);
         return "redirect:/back/teacher/list";
@@ -120,8 +127,10 @@ public class TeacherController {
      * @Description: 修改教师密码。
      */
     @GetMapping("/back/teacher/{teacherId}")
-    public String resetStudentPassword(@PathVariable("teacherId") String teacherId) {
-        String password = "zut" + teacherId.substring(teacherId.length() - 6);
+    public String resetTeacherPassword(@PathVariable("teacherId") String teacherId) {
+        int len = Math.min(6, teacherId.length());
+        String suffix = teacherId.substring(teacherId.length() - len);
+        String password = "zut" + suffix;
         teacherDao.updateTeacherPassword(teacherId, password);
         return "redirect:/back/teacher/list";
     }

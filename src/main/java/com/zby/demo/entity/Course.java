@@ -15,6 +15,7 @@ public class Course {
     private long time;
     private Date beginDate;
     private Date endDate;
+    private String teacherId;
     private String status;
     private Double score1;
     private Double score2;

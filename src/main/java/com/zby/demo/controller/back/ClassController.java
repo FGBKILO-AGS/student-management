@@ -49,6 +49,9 @@ public class ClassController {
      */
     @PostMapping("/back/class/add")
     public String addClass(Class addclass) {
+        if (addclass.getClassStudentNum() == 0) {
+            addclass.setClassStudentNum(0);
+        }
         classDao.addClass(addclass);
         return "redirect:/back/class/list";
     }
@@ -62,8 +65,11 @@ public class ClassController {
      */
     @GetMapping("/back/class/delete/{classId}")
     public String deleteClass(@PathVariable("classId") String classId) {
-        for (Student student : classDao.queryStudentsInClass(classId)) {
-            courseDao.deleteSelectCourseById(student.getStudentId());
+        List<Student> studentsInClass = classDao.queryStudentsInClass(classId);
+        if (studentsInClass != null) {
+            for (Student student : studentsInClass) {
+                courseDao.deleteSelectCourseById(student.getStudentId());
+            }
         }
         classDao.deleteClassStudents(classId);
         classDao.deleteClass(classId);

@@ -2,7 +2,7 @@ package com.zby.demo.controller.back;
 
 import com.zby.demo.dao.NoticeDao;
 import com.zby.demo.entity.Notice;
-import org.apache.ibatis.annotations.Param;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -84,7 +84,7 @@ public class BackController {
      * @Description: 批量删除公告
      */
     @PostMapping("/back/notice/delete")
-    public String deleteNotices(@Param("deleteall") String deleteall) {
+    public String deleteNotices(@RequestParam("deleteall") String deleteall) {
         String[] deleteNotices = deleteall.split(",");
         for (String noticeId : deleteNotices) {
             noticeDao.deleteNotice(noticeId);

@@ -3,13 +3,13 @@
 
 <mapper namespace="com.zby.demo.dao.TeacherDao">
     <insert id="addTeacher">
-        INSERT INTO teacher(teacherid, password, teachername, sex, workdate, telephone, email, address)
+        INSERT INTO teacher(TeacherID, Password, TeacherName, Sex, WorkDate, Telephone, Email, Address, TeacherTitle)
         VALUES (#{teacher.teacherId}, #{teacher.password}, #{teacher.teacherName}, #{teacher.sex}, #{teacher.workDate},
-                #{teacher.telephone}, #{teacher.email}, #{teacher.address})
+                #{teacher.telephone}, #{teacher.email}, #{teacher.address}, #{teacher.teacherTitle})
     </insert>
 
     <insert id="addTeachCourse">
-        INSERT INTO teachcourse(teachclasscourseid, teachclassteacherid)
+        INSERT INTO teachcourse(TeachClassCourseID, TeachClassTeacherID)
         VALUES (#{CourseID}, #{TeacherID})
     </insert>
 
@@ -32,7 +32,8 @@
             WorkDate=#{teacher.workDate},
             Telephone=#{teacher.telephone},
             Email=#{teacher.email},
-            Address=#{teacher.address}
+            Address=#{teacher.address},
+            TeacherTitle=#{teacher.teacherTitle}
         WHERE TeacherID = #{teacher.teacherId}
     </update>
 
@@ -53,7 +54,7 @@
         FROM teacher
     </select>
 
-    <select id="quertyTeacherByID" resultType="Teacher">
+    <select id="queryTeacherByID" resultType="Teacher">
         SELECT *
         FROM teacher
         WHERE TeacherID = #{teacherId}

@@ -39,7 +39,7 @@ public interface TeacherDao {
     List<Teacher> queryAllTeacher();
 
     //按教师ID查询教师
-    Teacher quertyTeacherByID(@Param("teacherId") String teacherId);
+    Teacher queryTeacherByID(@Param("teacherId") String teacherId);
 
     //按教师ID查询其教授的课程
     Course queryTeachCourseByID(@Param("teacherId") String teacherId);
